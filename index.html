@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN THREADS | Toko Kaos Distro</title>
+    <!-- Tailwind CSS untuk Styling Cepat & Responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins untuk kesan modern streetwear -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons untuk Ikon UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9fafb;
+        }
+        /* Custom scrollbar untuk keranjang */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        /* Animasi Modal */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.2s ease-out;
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="text-gray-900 relative">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white/90 backdrop-blur-md fixed w-full z-40 top-0 border-b border-gray-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="scrollToTop()">
+                    <span class="font-extrabold text-2xl tracking-tighter text-black">URBAN<span class="text-indigo-600">THREADS.</span></span>
+                </div>
+                <!-- Menu Tengah (Desktop) -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-900 font-semibold hover:text-indigo-600 transition">Koleksi Terbaru</a>
+                    <a href="#katalog" class="text-gray-500 hover:text-indigo-600 transition">Katalog</a>
+                    <a href="#" class="text-gray-500 hover:text-indigo-600 transition">Tentang Kami</a>
+                </div>
+                <!-- Cart Icon -->
+                <div class="flex items-center">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-black transition">
+                        <i class="ph ph-shopping-cart text-2xl"></i>
+                        <span id="cart-badge" class="absolute top-0 right-0 -mt-1 -mr-1 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-black h-[70vh] flex items-center justify-center mt-16 overflow-hidden">
+        <!-- Background Image dengan Overlay -->
+        <img src="https://images.unsplash.com/photo-1523398002811-999aa8e92d1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Model memakai kaos streetwear" class="absolute inset-0 w-full h-full object-cover opacity-40">
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 tracking-tight uppercase">Definisikan <br/>Gaya Jalananmu</h1>
+            <p class="text-lg text-gray-300 mb-8 max-w-xl mx-auto">Koleksi kaos oversize premium dengan material Cotton Combed 24s. Dirancang untuk kenyamanan dan estetika urban.</p>
+            <button onclick="document.getElementById('katalog').scrollIntoView({behavior: 'smooth'})" class="bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-indigo-600 hover:text-white transition duration-300 transform hover:scale-105">
+                Belanja Sekarang
+            </button>
+        </div>
+    </section>
+
+    <!-- KATALOG PRODUK -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-extrabold text-gray-900">Katalog Eksklusif</h2>
+                <p class="text-gray-500 mt-2">Pilih desain yang mewakili karaktermu.</p>
+            </div>
+            <!-- Filter Sederhana (Hanya Visual) -->
+            <div class="hidden sm:block">
+                <select class="border-gray-300 border rounded-md text-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option>Semua Kategori</option>
+                    <option>Oversize</option>
+                    <option>Basic T-Shirt</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Grid Produk -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Produk akan di-render oleh JavaScript di sini -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <h3 class="text-2xl font-extrabold tracking-tighter mb-4">URBAN<span class="text-indigo-500">THREADS.</span></h3>
+                <p class="text-gray-400 text-sm">Gaya jalanan otentik dari Indonesia untuk dunia. Kualitas premium, desain eksklusif.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Layanan Pelanggan</h4>
+                <ul class="text-gray-400 text-sm space-y-2">
+                    <li><a href="#" class="hover:text-white">Panduan Ukuran</a></li>
+                    <li><a href="#" class="hover:text-white">Pengiriman & Pengembalian</a></li>
+                    <li><a href="#" class="hover:text-white">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Pembayaran Aman</h4>
+                <div class="flex justify-center md:justify-start space-x-4 text-3xl text-gray-400">
+                    <i class="ph ph-credit-card"></i>
+                    <i class="ph ph-money"></i>
+                    <i class="ph ph-qr-code"></i>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">&copy; 2026 Urban Threads. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================== MODALS & SIDEBARS ================== -->
+
+    <!-- Overlay Background untuk Modal -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity" onclick="closeAllModals()"></div>
+
+    <!-- MODAL DETAIL PRODUK -->
+    <div id="product-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl bg-white rounded-2xl z-50 hidden shadow-2xl overflow-hidden flex-col md:flex-row modal-enter">
+        <button onclick="closeModal('product-modal')" class="absolute top-4 right-4 bg-white/80 p-2 rounded-full hover:bg-gray-100 transition z-10">
+            <i class="ph ph-x text-xl font-bold"></i>
+        </button>
+        
+        <div class="md:w-1/2 h-64 md:h-auto bg-gray-100 relative">
+            <img id="modal-img" src="" alt="Detail Produk" class="absolute inset-0 w-full h-full object-cover">
+        </div>
+        <div class="md:w-1/2 p-8 flex flex-col justify-between max-h-[80vh] overflow-y-auto custom-scrollbar">
+            <div>
+                <div class="text-sm text-indigo-600 font-bold tracking-wider mb-2" id="modal-category">KATEGORI</div>
+                <h2 id="modal-title" class="text-3xl font-extrabold text-gray-900 mb-2">Nama Produk</h2>
+                <p id="modal-price" class="text-2xl text-gray-700 mb-6 font-semibold">Rp 0</p>
+                
+                <p class="text-gray-600 text-sm mb-6 leading-relaxed">Kaos distro premium berbahan dasar Cotton Combed 24s yang tebal namun sejuk. Sablon plastisol ink kualitas tinggi yang tahan lama dan tidak mudah pecah.</p>
+                
+                <!-- Pilih Ukuran -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-gray-900">Pilih Ukuran</span>
+                        <a href="#" class="text-xs text-indigo-600 underline">Lihat Panduan Ukuran</a>
+                    </div>
+                    <div class="flex space-x-3" id="size-selector">
+                        <!-- Ukuran dirender via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <button id="add-to-cart-btn" class="w-full bg-black text-white font-bold py-4 rounded-xl hover:bg-gray-800 transition shadow-lg flex justify-center items-center gap-2">
+                    <i class="ph ph-shopping-bag"></i> Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR KERANJANG BELANJA (CART) -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-gray-50">
+            <h2 class="text-xl font-extrabold flex items-center gap-2">
+                <i class="ph ph-shopping-cart text-indigo-600"></i> Keranjang Anda
+            </h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-black p-2">
+                <i class="ph ph-x text-xl font-bold"></i>
+            </button>
+        </div>
+        
+        <!-- Area Item Keranjang -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+            <!-- Item dirender via JS -->
+            <div id="empty-cart-msg" class="text-center text-gray-500 mt-10">
+                <i class="ph ph-shopping-bag-open text-6xl mb-4 text-gray-300"></i>
+                <p>Keranjang masih kosong.</p>
+                <button onclick="toggleCart()" class="mt-4 text-indigo-600 font-semibold underline">Mulai Belanja</button>
+            </div>
+        </div>
+
+        <!-- Area Checkout Bawah -->
+        <div class="p-6 border-t bg-white">
+            <div class="flex justify-between items-center mb-4 text-lg font-bold">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">Rp 0</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-4">*Ongkos kirim akan dihitung pada tahap checkout.</p>
+            <button onclick="openCheckout()" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl hover:bg-indigo-700 transition shadow-lg w-full">
+                Lanjut ke Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL CHECKOUT -->
+    <div id="checkout-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-white rounded-2xl z-50 hidden shadow-2xl overflow-hidden modal-enter flex flex-col max-h-[90vh]">
+        <div class="p-6 border-b bg-gray-50 flex justify-between items-center">
+            <h2 class="text-xl font-extrabold">Informasi Pengiriman</h2>
+            <button onclick="closeModal('checkout-modal')" class="text-gray-500 hover:text-black">
+                <i class="ph ph-x text-xl font-bold"></i>
+            </button>
+        </div>
+        <div class="p-6 overflow-y-auto custom-scrollbar">
+            <form id="checkout-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                    <input type="text" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Nomor WhatsApp</label>
+                    <input type="tel" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Alamat Lengkap</label>
+                    <textarea required rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Metode Pembayaran</label>
+                    <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option>QRIS (Bebas Biaya Admin)</option>
+                        <option>Transfer Bank (BCA/Mandiri/BNI)</option>
+                        <option>E-Wallet (GoPay/ShopeePay)</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="p-6 border-t bg-white">
+             <button onclick="processCheckout()" class="w-full bg-black text-white font-bold py-4 rounded-xl hover:bg-gray-800 transition shadow-lg w-full flex justify-center items-center gap-2">
+                <i class="ph ph-lock-key"></i> Bayar & Selesaikan Pesanan
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL SUKSES -->
+    <div id="success-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl z-50 hidden shadow-2xl p-8 text-center w-80 modal-enter">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="ph ph-check-circle text-5xl text-green-500"></i>
+        </div>
+        <h2 class="text-2xl font-bold mb-2">Pesanan Berhasil!</h2>
+        <p class="text-gray-500 text-sm mb-6">Terima kasih. Kami akan segera memproses kaos distro Anda.</p>
+        <button onclick="closeAllModals()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition">
+            Kembali ke Beranda
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT UNTUK LOGIKA APLIKASI -->
+    <script>
+        // --- 1. DATA PRODUK (MOCK DATABASE) ---
+        const products = [
+            {
+                id: 1,
+                name: "T-Shirt Oversize 'Night City'",
+                price: 185000,
+                category: "OVERSIZE",
+                image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['S', 'M', 'L', 'XL']
+            },
+            {
+                id: 2,
+                name: "Kaos Basic Logo - Hitam",
+                price: 125000,
+                category: "BASIC",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['M', 'L', 'XL']
+            },
+            {
+                id: 3,
+                name: "T-Shirt 'Tokyo Drift' Graphic",
+                price: 210000,
+                category: "GRAPHIC TEE",
+                image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['S', 'M', 'L']
+            },
+            {
+                id: 4,
+                name: "Kaos 'Minimalist Typography'",
+                price: 150000,
+                category: "STREETWEAR",
+                image: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['M', 'L', 'XL', 'XXL']
+            },
+             {
+                id: 5,
+                name: "T-Shirt Tie-Dye 'Acid Wash'",
+                price: 195000,
+                category: "SPECIALTY",
+                image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['M', 'L']
+            },
+             {
+                id: 6,
+                name: "Kaos Lengan Panjang 'CyberPunk'",
+                price: 225000,
+                category: "LONGSLEEVE",
+                image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['L', 'XL']
+            },
+             {
+                id: 7,
+                name: "T-Shirt Oversize 'Blank Canvas' Putih",
+                price: 165000,
+                category: "OVERSIZE",
+                image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['S', 'M', 'L', 'XL']
+            },
+             {
+                id: 8,
+                name: "Kaos 'Retro Arcade' 80s",
+                price: 175000,
+                category: "GRAPHIC TEE",
+                image: "https://images.unsplash.com/photo-1503341455253-b2e723bb3db8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                sizes: ['M', 'L', 'XL']
+            }
+        ];
+
+        // STATE APLIKASI
+        let cart = []; // Keranjang belanja
+        let currentSelectedProduct = null;
+        let currentSelectedSize = null;
+
+        // --- 2. FORMAT UANG RUPIAH ---
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        };
+
+        // --- 3. RENDER PRODUK KE HALAMAN ---
+        const renderProducts = () => {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 cursor-pointer';
+                card.onclick = () => openProductModal(product.id);
+                
+                card.innerHTML = `
+                    <div class="relative h-72 overflow-hidden bg-gray-200">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"></div>
+                        <div class="absolute bottom-4 left-0 right-0 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-4 group-hover:translate-y-0">
+                            <span class="bg-white text-black font-bold py-2 px-6 rounded-full text-sm shadow-lg flex items-center gap-2">
+                                <i class="ph ph-eye"></i> Lihat Detail
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-indigo-600 font-bold mb-1 tracking-wider">${product.category}</p>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 truncate">${product.name}</h3>
+                        <p class="text-gray-700 font-semibold">${formatRupiah(product.price)}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        // --- 4. MANAJEMEN MODAL & UI ---
+        const overlay = document.getElementById('modal-overlay');
+
+        const openProductModal = (id) => {
+            const product = products.find(p => p.id === id);
+            if(!product) return;
+            
+            currentSelectedProduct = product;
+            currentSelectedSize = null; // Reset ukuran
+            
+            // Isi data modal
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-category').innerText = product.category;
+            document.getElementById('modal-title').innerText = product.name;
+            document.getElementById('modal-price').innerText = formatRupiah(product.price);
+            
+            // Render Ukuran
+            const sizeContainer = document.getElementById('size-selector');
+            sizeContainer.innerHTML = '';
+            product.sizes.forEach(size => {
+                const btn = document.createElement('button');
+                btn.className = 'size-btn border-2 border-gray-300 rounded-lg w-12 h-12 flex items-center justify-center font-bold text-gray-600 hover:border-black hover:text-black transition focus:outline-none';
+                btn.innerText = size;
+                btn.onclick = (e) => selectSize(e, size);
+                sizeContainer.appendChild(btn);
+            });
+
+            // Atur tombol tambah
+            const addBtn = document.getElementById('add-to-cart-btn');
+            addBtn.onclick = () => addToCart(product);
+
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.getElementById('product-modal').classList.add('flex');
+            overlay.classList.remove('hidden');
+        };
+
+        const selectSize = (event, size) => {
+            // Hapus status aktif dari semua tombol ukuran
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('border-black', 'text-black', 'bg-gray-100');
+                btn.classList.add('border-gray-300', 'text-gray-600');
+            });
+            // Tambah status aktif ke tombol yang diklik
+            const btn = event.currentTarget;
+            btn.classList.remove('border-gray-300', 'text-gray-600');
+            btn.classList.add('border-black', 'text-black', 'bg-gray-100');
+            
+            currentSelectedSize = size;
+        };
+
+        const closeModal = (modalId) => {
+            const modal = document.getElementById(modalId);
+            if(modalId === 'product-modal') {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            } else {
+                modal.classList.add('hidden');
+            }
+            // Sembunyikan overlay hanya jika tidak ada modal/sidebar lain yang terbuka
+            if(!document.getElementById('cart-sidebar').classList.contains('translate-x-0') && 
+               document.getElementById('checkout-modal').classList.contains('hidden') &&
+               document.getElementById('success-modal').classList.contains('hidden')) {
+                overlay.classList.add('hidden');
+            }
+        };
+
+        const closeAllModals = () => {
+            closeModal('product-modal');
+            closeModal('checkout-modal');
+            closeModal('success-modal');
+            
+            // Tutup sidebar cart
+            const cartSidebar = document.getElementById('cart-sidebar');
+            cartSidebar.classList.remove('translate-x-0');
+            cartSidebar.classList.add('translate-x-full');
+            
+            overlay.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Kembalikan scroll body
+        };
+
+        const toggleCart = () => {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const isClosed = cartSidebar.classList.contains('translate-x-full');
+            
+            if(isClosed) {
+                cartSidebar.classList.remove('translate-x-full');
+                cartSidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Kunci scroll body
+                renderCart();
+            } else {
+                cartSidebar.classList.add('translate-x-full');
+                cartSidebar.classList.remove('translate-x-0');
+                if(document.getElementById('product-modal').classList.contains('hidden') && document.getElementById('checkout-modal').classList.contains('hidden')) {
+                     overlay.classList.add('hidden');
+                     document.body.style.overflow = 'auto';
+                }
+            }
+        };
+
+        // --- 5. LOGIKA KERANJANG BELANJA ---
+        const addToCart = (product) => {
+            if(!currentSelectedSize) {
+                alert('Silakan pilih ukuran terlebih dahulu!');
+                return;
+            }
+
+            // Cek apakah produk dengan ukuran sama sudah ada di keranjang
+            const existingItem = cart.find(item => item.id === product.id && item.size === currentSelectedSize);
+            
+            if(existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: currentSelectedSize,
+                    qty: 1
+                });
+            }
+
+            updateCartBadge();
+            closeModal('product-modal');
+            
+            // Tampilkan animasi singkat bahwa barang ditambahkan (bisa dengan membuka keranjang)
+            setTimeout(toggleCart, 300);
+        };
+
+        const updateCartBadge = () => {
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            if(totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        };
+
+        const renderCart = () => {
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            
+            container.innerHTML = '';
+            
+            if(cart.length === 0) {
+                container.appendChild(emptyMsg);
+                emptyMsg.style.display = 'block';
+                subtotalEl.innerText = 'Rp 0';
+                return;
+            }
+
+            let subtotal = 0;
+            emptyMsg.style.display = 'none';
+
+            cart.forEach((item, index) => {
+                subtotal += (item.price * item.qty);
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'flex gap-4 border-b pb-4';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover rounded-md border">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm leading-tight">${item.name}</h4>
+                            <p class="text-xs text-gray-500 mt-1">Ukuran: <span class="font-bold text-black">${item.size}</span></p>
+                            <p class="font-semibold text-indigo-600 mt-1">${formatRupiah(item.price)}</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex items-center border rounded-lg bg-white">
+                                <button onclick="changeQty(${index}, -1)" class="px-3 py-1 text-gray-500 hover:text-black hover:bg-gray-100 rounded-l-lg">-</button>
+                                <span class="px-2 text-sm font-bold w-8 text-center">${item.qty}</span>
+                                <button onclick="changeQty(${index}, 1)" class="px-3 py-1 text-gray-500 hover:text-black hover:bg-gray-100 rounded-r-lg">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 text-sm flex items-center gap-1">
+                                <i class="ph ph-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(cartItem);
+            });
+
+            subtotalEl.innerText = formatRupiah(subtotal);
+        };
+
+        const changeQty = (index, delta) => {
+            cart[index].qty += delta;
+            if(cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartBadge();
+            renderCart();
+        };
+
+        const removeFromCart = (index) => {
+            cart.splice(index, 1);
+            updateCartBadge();
+            renderCart();
+        };
+
+        // --- 6. CHECKOUT FLOW ---
+        const openCheckout = () => {
+            if(cart.length === 0) {
+                alert("Keranjang Anda masih kosong!");
+                return;
+            }
+            // Tutup keranjang, buka form checkout
+            document.getElementById('cart-sidebar').classList.add('translate-x-full');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        };
+
+        const processCheckout = () => {
+            const form = document.getElementById('checkout-form');
+            // Validasi HTML5 sederhana
+            if(!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Simulasi proses pembayaran
+            closeModal('checkout-modal');
+            document.getElementById('success-modal').classList.remove('hidden');
+            
+            // Kosongkan keranjang setelah sukses
+            cart = [];
+            updateCartBadge();
+            renderCart();
+            form.reset();
+        };
+
+        const scrollToTop = () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // --- INISIALISASI ---
+        window.onload = () => {
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
